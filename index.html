@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Speakingda Tez Va Ravon Gapirish</title>
+		<link rel="stylesheet" href="css/styles.css" />
+
+		<style>
+			* {
+				margin: 0;
+				padding: 0;
+				box-sizing: border-box;
+			}
+
+			body {
+				font-family: 'Montserrat', Arial, sans-serif;
+				color: #000000;
+			}
+
+			ul,
+			ol,
+			li,
+			a {
+				list-style: none;
+				text-decoration: none;
+			}
+
+			.speaking {
+				padding-top: clamp(20px, 4vw, 25px);
+				padding-bottom: clamp(20px, 3vw, 28px);
+				background-color: #f8f8ff;
+				text-align: center;
+				overflow-x: hidden;
+			}
+
+			.speaking__container {
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				flex-direction: column;
+			}
+
+			.container {
+				max-width: 440px;
+				width: 100%;
+				margin: 0 auto;
+				padding: 0 clamp(10px, 4vw, 20px);
+			}
+
+			.speaking__top {
+				border: 1px solid #000000;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				border-radius: 50px;
+				max-width: clamp(200px, 55vw, 244px);
+				width: 100%;
+				margin: 0 auto;
+				padding: clamp(4px, 1vw, 6px) clamp(10px, 2vw, 12px);
+			}
+
+			.speaking__top-circle {
+				width: clamp(8px, 1vw, 11px);
+				height: clamp(8px, 1vw, 11px);
+				background-color: #52c02a;
+				border-radius: 50%;
+				margin-right: clamp(3px, 0.5vw, 5px);
+			}
+
+			.speaking__top-text {
+				font-weight: 400;
+				font-size: clamp(14px, 1.5vw, 16px);
+				line-height: 1.2;
+			}
+
+			.speaking__title {
+				font-weight: 700;
+				font-size: clamp(18px, 2vw, 22px);
+				line-height: 1.3;
+				text-transform: uppercase;
+				margin-top: clamp(14px, 2vw, 18px);
+				margin-bottom: clamp(-80px, -10vw, -100px);
+			}
+
+			.speaking__title span {
+				color: #2388ff;
+			}
+
+			.speaking__info {
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				flex-direction: column;
+				margin-bottom: clamp(20px, 3vw, 27px);
+			}
+
+			.speaking__info-img {
+				width: clamp(240px, 80vw, 361px);
+				height: clamp(300px, 90vw, 466px);
+				position: relative;
+				top: clamp(50px, 8vw, 80px);
+			}
+
+			.speaking__info-btn {
+				white-space: nowrap;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				gap: clamp(20px, 3vw, 30px);
+				background: linear-gradient(90deg, #006ccc 0%, #2388ff 59.62%);
+				box-shadow: 0px clamp(4px, 1vw, 6px) 0px 0px #0057a5;
+				max-width: clamp(300px, 80vw, 386px);
+				width: 100%;
+				border: none;
+				border-radius: 50px;
+				font-weight: 700;
+				font-size: clamp(10px, 1.5vw, 16px);
+				text-transform: uppercase;
+				padding: clamp(12px, 2vw, 15px) clamp(10px, 2vw, 14px) clamp(14px, 2vw, 17px) clamp(40px, 5vw, 54px);
+				color: #fff;
+				z-index: 10;
+			}
+
+			.speaking__info-btn-arrow {
+				width: clamp(40px, 5vw, 49px);
+				height: clamp(40px, 5vw, 49px);
+				border-radius: 50%;
+				background-color: #ffffff;
+				padding: clamp(10px, 2vw, 14px);
+				display: flex;
+				align-items: center;
+				justify-content: center;
+			}
+
+			.speaking__info-btn-arrow-img {
+				width: 25px;
+				height: 15px;
+			}
+			.speaking__wrapper {
+				position: relative;
+				border-radius: 18px;
+				padding: clamp(8px, 2vw, 10px);
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				gap: clamp(2px, 1vw, 5px);
+				background: #fff;
+				z-index: 1;
+				max-width: clamp(280px, 75vw, 337px);
+				width: 100%;
+				text-align: start;
+				margin-bottom: clamp(12px, 2vw, 16px);
+			}
+
+			.speaking__wrapper::before {
+				content: '';
+				position: absolute;
+				inset: 0;
+				border-radius: 18px;
+				padding: clamp(2px, 0.5vw, 3px);
+				background: linear-gradient(0deg, #2388ff 0%, #f8f8ff 80.71%);
+				-webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+				-webkit-mask-composite: xor;
+				mask-composite: exclude;
+				z-index: -1;
+			}
+
+			.speaking__wrapper-img {
+				width: clamp(60px, 8vw, 80px);
+				height: clamp(62px, 8vw, 82px);
+			}
+
+			.speaking__wrapper-title {
+				font-weight: 900;
+				font-size: clamp(16px, 2vw, 20px);
+				line-height: 1.2;
+				text-transform: uppercase;
+				color: #2388ff;
+				margin-bottom: clamp(2px, 0.5vw, 3px);
+			}
+
+			.speaking__wrapper-text {
+				font-weight: 400;
+				font-size: clamp(14px, 1.5vw, 16px);
+				line-height: 1.3;
+				color: #000000;
+			}
+
+			.speaking__time {
+				color: #000000;
+				background-color: transparent;
+				border: none;
+				font-weight: 700;
+				font-size: clamp(28px, 4vw, 40px);
+				margin-bottom: clamp(14px, 2vw, 20px);
+			}
+
+			.speaking__title-lesson {
+				font-weight: 700;
+				font-size: clamp(18px, 3vw, 26px);
+				text-transform: uppercase;
+				color: #000000;
+				margin-bottom: clamp(12px, 2vw, 15px);
+			}
+
+			.speaking__list {
+				margin-bottom: clamp(15px, 3vw, 20px);
+				display: flex;
+				align-items: start;
+				flex-direction: column;
+				text-align: start;
+			}
+
+			.speaking__list-item {
+				display: flex;
+				align-items: center;
+				justify-content: start;
+				border: 1px solid #2388ff;
+				box-shadow: 0px 4px 20px 0px #2388ff33;
+				border-radius: 15px;
+				max-width: clamp(300px, 80vw, 386px);
+				width: 100%;
+				padding: clamp(10px, 2vw, 12px) clamp(15px, 3vw, 19px) clamp(10px, 2vw, 11px) clamp(12px, 2vw, 15px);
+				gap: clamp(6px, 1vw, 9px);
+			}
+
+			.speaking__list-item:not(:last-child) {
+				margin-bottom: clamp(5px, 1vw, 7px);
+			}
+
+			.speaking__list-item-img {
+				width: clamp(35px, 5vw, 43px);
+				height: clamp(35px, 5vw, 43px);
+			}
+
+			.speaking__list-item-text {
+				font-weight: 400;
+				font-size: clamp(12px, 2vw, 18px);
+				line-height: 1.35;
+			}
+
+			.btn {
+				margin-bottom: clamp(30px, 4vw, 42px);
+			}
+
+			.speaking__title-opinion {
+				font-weight: 700;
+				font-size: clamp(18px, 3vw, 26px);
+				line-height: 1.25;
+				text-transform: uppercase;
+				margin-bottom: clamp(12px, 2vw, 18px);
+			}
+
+			.speaking__bottom {
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				gap: clamp(5px, 1vw, 7px);
+			}
+
+			.speaking__bottom-img1,
+			.speaking__bottom-img2 {
+				width: clamp(160px, 25vw, 238px);
+				height: clamp(80px, 15vw, 141px);
+			}
+
+			/* Modal asosiy fon */
+			.modal {
+				display: none;
+				position: fixed;
+				z-index: 1000;
+				left: 0;
+				top: 0;
+				width: 100%;
+				height: 100%;
+				background: rgba(0, 0, 0, 0.7);
+				justify-content: center;
+				align-items: center;
+			}
+
+			.modal-content {
+				max-width: 570px;
+				background: white;
+				padding: 30px;
+				width: 90%;
+				position: relative;
+				text-align: center;
+
+				/* Animatsiya */
+				animation: modalFadeIn 0.4s ease-out;
+			}
+
+			.modal-title {
+				font-size: 22px;
+				font-weight: 600;
+				line-height: 1.2;
+			}
+			.modal-title span {
+				color: #2388ff;
+			}
+			.close {
+				position: absolute;
+				right: 15px;
+				top: 15px;
+				font-size: 24px;
+				cursor: pointer;
+			}
+
+			.input {
+				width: 100%;
+				padding: 20px;
+				margin-bottom: 30px;
+				border: 1px solid #ccc;
+				border-radius: 5px;
+				font-size: 20px;
+			}
+
+			input.error {
+				border: 2px solid #2388ff;
+			}
+
+			label {
+				display: block;
+				text-align: left;
+				font-size: 16px;
+				font-weight: 100;
+				margin-bottom: 6px;
+			}
+
+			.phone-wrapper {
+				display: flex;
+				align-items: center;
+				gap: 10px;
+			}
+
+			.phone-wrapper .flag {
+				white-space: nowrap;
+			}
+
+			.submit-btn {
+				padding: 15px;
+				background-color: #2388ff;
+				color: white;
+				border: none;
+				width: 100%;
+				border-radius: 5px;
+				font-weight: bold;
+				cursor: pointer;
+				margin-top: 15px;
+				text-decoration: none;
+				display: inline-block;
+			}
+
+			.error-msg {
+				display: none;
+				color: #2388ff;
+				text-align: left;
+				font-size: 12px;
+				margin-bottom: 25px;
+			}
+
+			.form-alert {
+				display: none;
+				background-color: #4097f9;
+				color: white;
+				padding: 30px;
+				margin-top: 10px;
+				border-radius: 5px;
+				font-weight: bold;
+			}
+		</style>
+	</head>
+	<body>
+		<section class="speaking">
+			<div class="speaking__container container">
+				<div class="speaking__top">
+					<div class="speaking__top-circle"></div>
+					<p class="speaking__top-text">28-29-30-Oktyabr | 20:00</p>
+				</div>
+				<h2 class="speaking__title">Speakingda Gaplarni Bir-Biriga Ulab <span>Tez Va Ravon </span>Gapirish   </h2>
+				<div class="speaking__info">
+					<img class="speaking__info-img" src="img/img-girl.webp" alt="img-girl" />
+					<button class="speaking__info-btn" onclick="openModal()">
+						darsda bepul qatnashish
+						<div class="speaking__info-btn-arrow">
+							<img class="speaking__info-btn-arrow-img" src="img/arrow.webp" alt="arrow" />
+						</div>
+					</button>
+				</div>
+				<div id="myModal" class="modal">
+					<div class="modal-content">
+						<span class="close" onclick="closeModal()">&times;</span>
+						<h2 class="modal-title">
+							Davom etish <span>uchun </span><br />
+							<span>ma'lumotlaringizni</span> kiriting
+						</h2>
+
+						<label for="name">Ismingiz</label>
+						<input class="input" type="text" id="name" name="ism" placeholder="Ismingizni kiriting" />
+						<small class="error-msg" id="nameError">Required field</small>
+
+						<label for="phone">Telefon raqamingiz</label>
+						<div class="phone-wrapper">
+							<input class="input" type="tel" id="phone" name="number" placeholder="+998 99-999-9999" autocomplete="tel" />
+						</div>
+						<small class="error-msg" id="phoneError">Required field</small>
+
+						<div id="formAlert" class="form-alert">Please fill in all required fields</div>
+
+						<!-- DAVOM ETISH tugmasi -->
+						<a id="submitButton" class="submit-btn" onclick="validateForm()">DAVOM ETISH</a>
+
+						<!-- Yuklanmoqda tugmasi (dastlab yashirin) -->
+						<div id="loader" style="display: none; text-align: center; margin-top: 15px">
+							<button disabled class="submit-btn">⏳ Yuklanmoqda...</button>
+						</div>
+					</div>
+				</div>
+				<div class="speaking__wrapper">
+					<img class="speaking__wrapper-img" src="img/gift-img.webp" alt="gift-img" />
+					<div class="speaking__wrapper-right">
+						<h2 class="speaking__wrapper-title">darsga kirganlar uchun bonus:</h2>
+						<p class="speaking__wrapper-text">SPEAKING’ni 30 kunda chiqarish kun-tartibi</p>
+					</div>
+				</div>
+				<button class="speaking__time"></button>
+				<h2 class="speaking__title-lesson">3 kunlik bepul darsda siz:</h2>
+				<ul class="speaking__list">
+					<li class="speaking__list-item">
+						<img class="speaking__list-item-img" src="img/verified.webp" alt="verified" />
+						<p class="speaking__list-item-text">Gaplarni bir-biriga ulab erkin gapirish</p>
+					</li>
+					<li class="speaking__list-item">
+						<img class="speaking__list-item-img" src="img/verified.webp" alt="verified" />
+						<p class="speaking__list-item-text">O’rgangan barcha grammatikangizni Speaking'da o’ylanmasdan qo’llashni</p>
+					</li>
+					<li class="speaking__list-item">
+						<img class="speaking__list-item-img" src="img/verified.webp" alt="verified" />
+						<p class="speaking__list-item-text">1 kunda 1000 ta so’z yodlash MNEMONIKA texnikasini o’rgataman</p>
+					</li>
+				</ul>
+				<button class="speaking__info-btn btn" onclick="openModal()">
+					darsda bepul qatnashish
+					<div class="speaking__info-btn-arrow">
+						<img class="speaking__info-btn-arrow-img" src="img/arrow.webp" alt="arrow" />
+					</div>
+				</button>
+				<h2 class="speaking__title-opinion">Bepul darsdan fikrlar 👇🏻</h2>
+				<div class="speaking__bottom">
+					<img class="speaking__bottom-img1" src="img/rectangel.webp" alt="rectangel" />
+					<img class="speaking__bottom-img2" src="img/rectangel2.webp" alt="rectangel2" />
+				</div>
+			</div>
+		</section>
+
+		<!-- JS -->
+		<script src="js/main.js" defer></script>
+	</body>
+</html>
